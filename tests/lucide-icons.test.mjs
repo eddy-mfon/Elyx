@@ -6,11 +6,12 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-// lucide-react 1.74.0 renames `centerline` to `axis`, which is a breaking
-// release for consumers. Keep the project on that line and make sure every
-// icon our components import is still exported by the installed package.
+// lucide-react 1.83.0 removes several lab icons (for example bowl-chopsticks,
+// burger, card-credit, football and pac-man-ghost), which is a breaking release
+// for consumers. Keep the project on that line and make sure every icon our
+// components import is still exported by the installed package.
 const MIN_MAJOR = 1;
-const MIN_MINOR = 74;
+const MIN_MINOR = 83;
 
 async function importedIconNames() {
   const dir = path.join(root, 'components');
@@ -33,7 +34,7 @@ async function importedIconNames() {
   return [...names].sort();
 }
 
-test('installed lucide-react is the 1.74+ release', async () => {
+test('installed lucide-react is the 1.83+ release', async () => {
   const manifest = JSON.parse(
     await readFile(path.join(root, 'node_modules/lucide-react/package.json'), 'utf8'),
   );
